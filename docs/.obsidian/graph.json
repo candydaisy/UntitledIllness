@@ -1,0 +1,61 @@
+{
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "showArrow": true,
+  "nodeSizeMultiplier": 1.2,
+  "linkDistance": 200,
+  "repelStrength": 12,
+  "colorGroups": [
+    {
+      "query": "path:Engine",
+      "color": {
+        "a": 1,
+        "rgb": 3447003
+      }
+    },
+    {
+      "query": "path:Routes",
+      "color": {
+        "a": 1,
+        "rgb": 10070709
+      }
+    },
+    {
+      "query": "path:Minigames",
+      "color": {
+        "a": 1,
+        "rgb": 3066993
+      }
+    },
+    {
+      "query": "path:Menus",
+      "color": {
+        "a": 1,
+        "rgb": 1752220
+      }
+    },
+    {
+      "query": "path:Tooling",
+      "color": {
+        "a": 1,
+        "rgb": 15105570
+      }
+    },
+    {
+      "query": "path:Improvements",
+      "color": {
+        "a": 1,
+        "rgb": 15158332
+      }
+    },
+    {
+      "query": "file:Home OR file:Overview",
+      "color": {
+        "a": 1,
+        "rgb": 16776960
+      }
+    }
+  ]
+}

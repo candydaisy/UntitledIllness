@@ -1,0 +1,33 @@
+filters:
+  and:
+    - 'type == "route"'
+formulas:
+  choice_share: 'if(nodes > 0, (choice_nodes / nodes * 100).round(1), "")'
+properties:
+  note.meters:
+    displayName: Meters
+  note.nodes:
+    displayName: Nodes
+  note.choice_nodes:
+    displayName: Choice nodes
+  note.th_entries:
+    displayName: Thai entries
+  note.voice_files:
+    displayName: Voice files
+  formula.choice_share:
+    displayName: "% nodes with choices"
+views:
+  - type: table
+    name: Routes
+    order:
+      - file.name
+      - meters
+      - nodes
+      - choice_nodes
+      - formula.choice_share
+      - secrets
+      - th_entries
+      - voice_files
+    summaries:
+      nodes: Sum
+      voice_files: Sum

@@ -1,0 +1,26 @@
+filters:
+  and:
+    - 'type == "system"'
+properties:
+  note.side:
+    displayName: Side
+  note.lines:
+    displayName: Lines
+  note.source_path:
+    displayName: Source
+views:
+  - type: table
+    name: All systems
+    groupBy:
+      property: note.side
+      direction: ASC
+    order:
+      - file.name
+      - side
+      - lines
+      - source_path
+    sort:
+      - property: note.lines
+        direction: DESC
+    summaries:
+      lines: Sum

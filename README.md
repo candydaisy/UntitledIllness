@@ -122,7 +122,7 @@ UntitledIllness/
 ├── Translations/       # Interface text in English and Thai
 ├── Tests/              # Headless Godot tests
 ├── Assets/             # Art, audio, fonts, themes
-└── Docs/               # Project write-ups
+└── docs/               # Project wiki (Obsidian vault)
 ```
 
 WWant to help? See [CONTRIBUTING.md](CONTRIBUTING.md). Writing dialogue? Use [TTFUI](https://candydaisy.github.io/TTFUI/), or see [Story/README.md](Story/README.md) for the file format.

@@ -1,0 +1,40 @@
+filters:
+  and:
+    - 'type == "improvement"'
+formulas:
+  prio_rank: 'if(priority == "High", 1, if(priority == "Medium", 2, 3))'
+properties:
+  note.priority:
+    displayName: Priority
+  note.area:
+    displayName: Area
+  note.effort:
+    displayName: Effort
+  note.status:
+    displayName: Status
+views:
+  - type: kanban
+    name: Board
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - Todo
+      - In progress
+      - Done
+    order:
+      - file.name
+      - priority
+      - area
+  - type: table
+    name: By priority
+    sort:
+      - property: formula.prio_rank
+        direction: ASC
+    order:
+      - file.name
+      - priority
+      - area
+      - effort
+      - status
+      - system

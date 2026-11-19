@@ -1,0 +1,212 @@
+{
+	"nodes": [
+		{
+			"id": "f11c7051b1b8379a",
+			"type": "text",
+			"x": 0,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Splash Screen]]"
+		},
+		{
+			"id": "09df21ae3cada43e",
+			"type": "text",
+			"x": 320,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Title Menu]]"
+		},
+		{
+			"id": "64c7211f37635fa0",
+			"type": "text",
+			"x": 640,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Character Select]]"
+		},
+		{
+			"id": "f7350362117f3760",
+			"type": "text",
+			"x": 960,
+			"y": -200,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Kay route]]"
+		},
+		{
+			"id": "b1a3b56167cd4fe2",
+			"type": "text",
+			"x": 960,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Elysia route]]"
+		},
+		{
+			"id": "7ae9f69e3ac397ec",
+			"type": "text",
+			"x": 960,
+			"y": 200,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Ulyn route]]"
+		},
+		{
+			"id": "ef463eb4a7c83cae",
+			"type": "text",
+			"text": "**Each line**\nbackground + sprites fade in\nvoice / sfx play\ntext types (speed from emotion + meters)\nclick or Space to go on",
+			"x": 1320,
+			"y": -200,
+			"width": 300,
+			"height": 200
+		},
+		{
+			"id": "79e9ec5787aa49a3",
+			"type": "text",
+			"text": "**Choice / call / minigame**\nup to 3 choices, some locked or timed\nphone call (Ulyn)\nminigame result picked like a choice\n→ meters change",
+			"x": 1320,
+			"y": 60,
+			"width": 300,
+			"height": 200
+		},
+		{
+			"id": "38e867762895cd2f",
+			"type": "text",
+			"text": "**Secrets**\nflags and meter thresholds\nsend the story down hidden branches",
+			"x": 1320,
+			"y": 320,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "d0442e76664f8c7f",
+			"type": "text",
+			"text": "**Endings A / B / C**\nKay: weight < 35 / < 65 / else\nElysia: mask > 69 → C, > 49 → B, energy > 54 → A\nUlyn: unsaid < 35 / < 65 / else",
+			"x": 1680,
+			"y": 0,
+			"width": 340,
+			"height": 200
+		},
+		{
+			"id": "840503dd68e8dd9f",
+			"type": "text",
+			"text": "Back to the title menu",
+			"x": 2080,
+			"y": 40,
+			"width": 220,
+			"height": 100
+		},
+		{
+			"id": "ff77f2f276c9474c",
+			"type": "text",
+			"text": "**Any time:** Esc → Settings / Save / Load / language / screen reader; L → log; Backspace → rewind (stops at the last choice)",
+			"x": 960,
+			"y": 420,
+			"width": 340,
+			"height": 140
+		}
+	],
+	"edges": [
+		{
+			"id": "09e5894f0eb8c231",
+			"fromNode": "f11c7051b1b8379a",
+			"toNode": "09df21ae3cada43e",
+			"toEnd": "arrow",
+			"label": ""
+		},
+		{
+			"id": "94c65dbd2f46a8c7",
+			"fromNode": "09df21ae3cada43e",
+			"toNode": "64c7211f37635fa0",
+			"toEnd": "arrow",
+			"label": "Play"
+		},
+		{
+			"id": "b7c6d866eb5b56bf",
+			"fromNode": "64c7211f37635fa0",
+			"toNode": "f7350362117f3760",
+			"toEnd": "arrow",
+			"label": "K"
+		},
+		{
+			"id": "82c3f88722e88930",
+			"fromNode": "64c7211f37635fa0",
+			"toNode": "b1a3b56167cd4fe2",
+			"toEnd": "arrow",
+			"label": "E"
+		},
+		{
+			"id": "83e40a3a1387cb2b",
+			"fromNode": "64c7211f37635fa0",
+			"toNode": "7ae9f69e3ac397ec",
+			"toEnd": "arrow",
+			"label": "U"
+		},
+		{
+			"id": "3b0b58ac8f9ed398",
+			"fromNode": "f7350362117f3760",
+			"toNode": "ef463eb4a7c83cae",
+			"toEnd": "arrow",
+			"label": ""
+		},
+		{
+			"id": "a89f6b9ea2dc42c7",
+			"fromNode": "b1a3b56167cd4fe2",
+			"toNode": "ef463eb4a7c83cae",
+			"toEnd": "arrow",
+			"label": ""
+		},
+		{
+			"id": "b206a34841aaf28e",
+			"fromNode": "7ae9f69e3ac397ec",
+			"toNode": "ef463eb4a7c83cae",
+			"toEnd": "arrow",
+			"label": ""
+		},
+		{
+			"id": "386895dd6ca265c1",
+			"fromNode": "ef463eb4a7c83cae",
+			"toNode": "79e9ec5787aa49a3",
+			"toEnd": "arrow",
+			"label": "node has choices"
+		},
+		{
+			"id": "7e7d431304e80e14",
+			"fromNode": "79e9ec5787aa49a3",
+			"toNode": "ef463eb4a7c83cae",
+			"toEnd": "arrow",
+			"label": "next node"
+		},
+		{
+			"id": "984979d218341c36",
+			"fromNode": "ef463eb4a7c83cae",
+			"toNode": "38e867762895cd2f",
+			"toEnd": "arrow",
+			"label": "node has secret"
+		},
+		{
+			"id": "4fca77edc90ec89c",
+			"fromNode": "38e867762895cd2f",
+			"toNode": "ef463eb4a7c83cae",
+			"toEnd": "arrow",
+			"label": ""
+		},
+		{
+			"id": "e9bae4988a5b7335",
+			"fromNode": "ef463eb4a7c83cae",
+			"toNode": "d0442e76664f8c7f",
+			"toEnd": "arrow",
+			"label": "last nodes"
+		},
+		{
+			"id": "79759d63c5d33063",
+			"fromNode": "d0442e76664f8c7f",
+			"toNode": "840503dd68e8dd9f",
+			"toEnd": "arrow",
+			"label": ""
+		}
+	]
+}

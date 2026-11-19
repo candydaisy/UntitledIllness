@@ -1,0 +1,558 @@
+{
+	"nodes": [
+		{
+			"id": "0ec349316b52dd5d",
+			"type": "group",
+			"x": -40,
+			"y": -60,
+			"width": 1300,
+			"height": 780,
+			"color": "4",
+			"label": "Story engine (Scripts/StoryEngine)"
+		},
+		{
+			"id": "c17c644a615ed026",
+			"type": "group",
+			"x": -40,
+			"y": 840,
+			"width": 1300,
+			"height": 420,
+			"color": "5",
+			"label": "Menus (Scenes/Menus)"
+		},
+		{
+			"id": "dbb3725c1c39b8fd",
+			"type": "group",
+			"x": 1880,
+			"y": -60,
+			"width": 660,
+			"height": 600,
+			"color": "3",
+			"label": "Minigames (Scenes/Minigames)"
+		},
+		{
+			"id": "feaa1e31e323564b",
+			"type": "group",
+			"x": 1880,
+			"y": 840,
+			"width": 660,
+			"height": 420,
+			"color": "2",
+			"label": "Tooling"
+		},
+		{
+			"id": "b969abfc054f7b9b",
+			"type": "group",
+			"x": 1360,
+			"y": -100,
+			"width": 340,
+			"height": 600,
+			"color": "6",
+			"label": "Routes (modes + story JSON)"
+		},
+		{
+			"id": "c633df765ff0eb44",
+			"type": "text",
+			"x": 0,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Flow Graph]]"
+		},
+		{
+			"id": "323520d46d22b2d4",
+			"type": "text",
+			"x": 640,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Story Modes]]"
+		},
+		{
+			"id": "8aff6b9a0f9b25e9",
+			"type": "text",
+			"x": 0,
+			"y": 180,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Typewriter]]"
+		},
+		{
+			"id": "77940e2180b69505",
+			"type": "text",
+			"x": 0,
+			"y": 360,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Story Stage]]"
+		},
+		{
+			"id": "910f153e805bcae7",
+			"type": "text",
+			"x": 320,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Translations]]"
+		},
+		{
+			"id": "f4d0189a8124d0bc",
+			"type": "text",
+			"x": 960,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Emotional Weight]]"
+		},
+		{
+			"id": "338b8bc178c26baf",
+			"type": "text",
+			"x": 320,
+			"y": 180,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Story Player]]"
+		},
+		{
+			"id": "41ce8cd714d53e8f",
+			"type": "text",
+			"x": 320,
+			"y": 360,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Story Audio]]"
+		},
+		{
+			"id": "55b7dfdd69ba7651",
+			"type": "text",
+			"x": 640,
+			"y": 360,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Phone Popup]]"
+		},
+		{
+			"id": "7cb9e6cdb3ddd342",
+			"type": "text",
+			"x": 640,
+			"y": 180,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Dialog Log]]"
+		},
+		{
+			"id": "972b97969d7b1bdb",
+			"type": "text",
+			"x": 320,
+			"y": 540,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Save Game]]"
+		},
+		{
+			"id": "32c25471037bb0ea",
+			"type": "text",
+			"x": 1920,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Get Up]]"
+		},
+		{
+			"id": "7c43ccbbb4dcb1e9",
+			"type": "text",
+			"x": 2240,
+			"y": 0,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Overwater]]"
+		},
+		{
+			"id": "7f51810ae9816cd4",
+			"type": "text",
+			"x": 1920,
+			"y": 180,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Slime Maze]]"
+		},
+		{
+			"id": "15b5011cddff2df9",
+			"type": "text",
+			"x": 0,
+			"y": 540,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Accessibility]]"
+		},
+		{
+			"id": "604b464171598920",
+			"type": "text",
+			"x": 2240,
+			"y": 180,
+			"width": 260,
+			"height": 120,
+			"text": "### [[The Version]]"
+		},
+		{
+			"id": "b350742df7bc574f",
+			"type": "text",
+			"x": 1920,
+			"y": 360,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Type and Delete]]"
+		},
+		{
+			"id": "82b50ab4613f3060",
+			"type": "text",
+			"x": 2240,
+			"y": 360,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Ninety Unread]]"
+		},
+		{
+			"id": "f11c7051b1b8379a",
+			"type": "text",
+			"x": 0,
+			"y": 900,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Splash Screen]]"
+		},
+		{
+			"id": "09df21ae3cada43e",
+			"type": "text",
+			"x": 320,
+			"y": 900,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Title Menu]]"
+		},
+		{
+			"id": "64c7211f37635fa0",
+			"type": "text",
+			"x": 640,
+			"y": 900,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Character Select]]"
+		},
+		{
+			"id": "0891a41c3cb0dff2",
+			"type": "text",
+			"x": 960,
+			"y": 900,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Setting Menu]]"
+		},
+		{
+			"id": "a4ac2c5264906805",
+			"type": "text",
+			"x": 320,
+			"y": 1080,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Relationship Web]]"
+		},
+		{
+			"id": "c75f68938d9cef64",
+			"type": "text",
+			"x": 1920,
+			"y": 900,
+			"width": 260,
+			"height": 120,
+			"text": "### [[TTFUI]]"
+		},
+		{
+			"id": "db3adc3fcba5fbcc",
+			"type": "text",
+			"x": 2240,
+			"y": 900,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Voice lines]]"
+		},
+		{
+			"id": "f307ef41050b91a1",
+			"type": "text",
+			"x": 1920,
+			"y": 1080,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Tests]]"
+		},
+		{
+			"id": "66cd0cb1259e4fbe",
+			"type": "text",
+			"x": 2240,
+			"y": 1080,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Exports and Builds]]"
+		},
+		{
+			"id": "f7350362117f3760",
+			"type": "text",
+			"x": 1400,
+			"y": -40,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Kay route]]"
+		},
+		{
+			"id": "b1a3b56167cd4fe2",
+			"type": "text",
+			"x": 1400,
+			"y": 140,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Elysia route]]"
+		},
+		{
+			"id": "7ae9f69e3ac397ec",
+			"type": "text",
+			"x": 1400,
+			"y": 320,
+			"width": 260,
+			"height": 120,
+			"text": "### [[Ulyn route]]"
+		}
+	],
+	"edges": [
+		{
+			"id": "0ed94985129cdae3",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "top",
+			"toNode": "c633df765ff0eb44",
+			"toSide": "bottom",
+			"label": "loads story, asks secrets"
+		},
+		{
+			"id": "4436c898c9fd9f3d",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "top",
+			"toNode": "323520d46d22b2d4",
+			"toSide": "bottom",
+			"label": "asks meters, locks, line_for"
+		},
+		{
+			"id": "54b9380eafa00491",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "left",
+			"toNode": "8aff6b9a0f9b25e9",
+			"toSide": "right",
+			"label": "types each line"
+		},
+		{
+			"id": "b729a3de271308e3",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "bottom",
+			"toNode": "77940e2180b69505",
+			"toSide": "top",
+			"label": "fades bgs and sprites"
+		},
+		{
+			"id": "d713cc1ed75376a3",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "bottom",
+			"toNode": "41ce8cd714d53e8f",
+			"toSide": "top",
+			"label": "sfx, amb, voice"
+		},
+		{
+			"id": "fc3978480538aa72",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "bottom",
+			"toNode": "55b7dfdd69ba7651",
+			"toSide": "top",
+			"label": "call nodes"
+		},
+		{
+			"id": "f48ec9e38dd7cc4c",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "right",
+			"toNode": "7cb9e6cdb3ddd342",
+			"toSide": "left",
+			"label": "logs lines and choices"
+		},
+		{
+			"id": "4f64d04228e15149",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "bottom",
+			"toNode": "15b5011cddff2df9",
+			"toSide": "top",
+			"label": "announces lines"
+		},
+		{
+			"id": "b09ed4cfb2d40496",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "bottom",
+			"toNode": "972b97969d7b1bdb",
+			"toSide": "top",
+			"label": "get_save_data / pending"
+		},
+		{
+			"id": "2d0dfbd2284ee781",
+			"fromNode": "c633df765ff0eb44",
+			"fromSide": "right",
+			"toNode": "910f153e805bcae7",
+			"toSide": "left",
+			"label": "applies th.json"
+		},
+		{
+			"id": "4c27d762731718f0",
+			"fromNode": "323520d46d22b2d4",
+			"fromSide": "right",
+			"toNode": "f7350362117f3760",
+			"toSide": "left",
+			"label": "KayMode"
+		},
+		{
+			"id": "d4817a44d51c6e0d",
+			"fromNode": "323520d46d22b2d4",
+			"fromSide": "right",
+			"toNode": "b1a3b56167cd4fe2",
+			"toSide": "left",
+			"label": "ElysiaMode"
+		},
+		{
+			"id": "c619ff4499280e86",
+			"fromNode": "323520d46d22b2d4",
+			"fromSide": "bottom",
+			"toNode": "7ae9f69e3ac397ec",
+			"toSide": "top",
+			"label": "UlynMode"
+		},
+		{
+			"id": "b6385fbce9ae9325",
+			"fromNode": "f7350362117f3760",
+			"fromSide": "left",
+			"toNode": "f4d0189a8124d0bc",
+			"toSide": "right",
+			"label": "weight meter"
+		},
+		{
+			"id": "afdea637e9bf6fdd",
+			"fromNode": "f7350362117f3760",
+			"fromSide": "right",
+			"toNode": "32c25471037bb0ea",
+			"toSide": "left",
+			"label": "absent_1, endA_1"
+		},
+		{
+			"id": "cf2460bf65fa1ec3",
+			"fromNode": "f7350362117f3760",
+			"fromSide": "right",
+			"toNode": "7c43ccbbb4dcb1e9",
+			"toSide": "left",
+			"label": "weeks_2"
+		},
+		{
+			"id": "7db915336e21c855",
+			"fromNode": "b1a3b56167cd4fe2",
+			"fromSide": "right",
+			"toNode": "7f51810ae9816cd4",
+			"toSide": "left",
+			"label": "garden_maze"
+		},
+		{
+			"id": "9f7bd2e0de9be519",
+			"fromNode": "b1a3b56167cd4fe2",
+			"fromSide": "right",
+			"toNode": "604b464171598920",
+			"toSide": "left",
+			"label": "tue_cheer_2"
+		},
+		{
+			"id": "f8c8a6036d794a12",
+			"fromNode": "7ae9f69e3ac397ec",
+			"fromSide": "right",
+			"toNode": "82b50ab4613f3060",
+			"toSide": "left",
+			"label": "busy_4"
+		},
+		{
+			"id": "dfab0f70776060e7",
+			"fromNode": "7ae9f69e3ac397ec",
+			"fromSide": "right",
+			"toNode": "b350742df7bc574f",
+			"toSide": "left",
+			"label": "seven_decline_1"
+		},
+		{
+			"id": "e0598c7840abaeed",
+			"fromNode": "f11c7051b1b8379a",
+			"fromSide": "right",
+			"toNode": "09df21ae3cada43e",
+			"toSide": "left",
+			"label": "after 5.5 s"
+		},
+		{
+			"id": "94c65dbd2f46a8c7",
+			"fromNode": "09df21ae3cada43e",
+			"fromSide": "right",
+			"toNode": "64c7211f37635fa0",
+			"toSide": "left",
+			"label": "Play"
+		},
+		{
+			"id": "45053d2418f64f45",
+			"fromNode": "09df21ae3cada43e",
+			"fromSide": "bottom",
+			"toNode": "a4ac2c5264906805",
+			"toSide": "top",
+			"label": "Gallery"
+		},
+		{
+			"id": "a58e66a897c4a595",
+			"fromNode": "09df21ae3cada43e",
+			"fromSide": "right",
+			"toNode": "0891a41c3cb0dff2",
+			"toSide": "left",
+			"label": "Settings"
+		},
+		{
+			"id": "d4a506f535d54baf",
+			"fromNode": "64c7211f37635fa0",
+			"fromSide": "top",
+			"toNode": "338b8bc178c26baf",
+			"toSide": "bottom",
+			"label": "opens story scene"
+		},
+		{
+			"id": "0f0c74a30e7099e2",
+			"fromNode": "338b8bc178c26baf",
+			"fromSide": "bottom",
+			"toNode": "0891a41c3cb0dff2",
+			"toSide": "top",
+			"label": "Esc / Menu"
+		},
+		{
+			"id": "eb590f53b20211e3",
+			"fromNode": "0891a41c3cb0dff2",
+			"fromSide": "top",
+			"toNode": "972b97969d7b1bdb",
+			"toSide": "bottom",
+			"label": "save / load slots"
+		},
+		{
+			"id": "ee60a2cb5f3d45a6",
+			"fromNode": "c75f68938d9cef64",
+			"fromSide": "top",
+			"toNode": "c633df765ff0eb44",
+			"toSide": "bottom",
+			"label": "edits flow_graph.json"
+		},
+		{
+			"id": "748745a5127488bb",
+			"fromNode": "db3adc3fcba5fbcc",
+			"fromSide": "left",
+			"toNode": "41ce8cd714d53e8f",
+			"toSide": "right",
+			"label": "mp3 per node"
+		}
+	]
+}

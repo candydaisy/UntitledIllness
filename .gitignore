@@ -9,10 +9,12 @@
 # Personal notes and tool folders
 .IdeaOfUntitledIllness.md
 .claude/
-.obsidian/
+/.obsidian/
+docs/.obsidian/workspace*.json
 
 # Editor backup copies (e.g. Vine.png~)
 *~
 
 # Export output
 /build/
+/UntitledRelased/

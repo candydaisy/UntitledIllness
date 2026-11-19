@@ -53,7 +53,7 @@ UntitledIllness/
 │   ├── Shaders/              sideart_tint: recolors the butterfly side art per character
 │   └── Themes/               theme1 (title screen), kay_theme, elysia_theme
 │
-└── Docs/                     Project write-ups
+└── docs/                     Project wiki (Obsidian vault: open docs/ in Obsidian, start at Home.md)
 ```
 
 ## What do you want to do?

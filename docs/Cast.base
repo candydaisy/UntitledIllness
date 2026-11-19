@@ -1,0 +1,18 @@
+filters:
+  and:
+    - 'type == "character"'
+properties:
+  note.playable:
+    displayName: Playable
+  note.links:
+    displayName: Links
+views:
+  - type: table
+    name: Cast
+    order:
+      - file.name
+      - playable
+      - links
+    sort:
+      - property: note.links
+        direction: DESC

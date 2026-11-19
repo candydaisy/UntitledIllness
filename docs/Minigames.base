@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'type == "minigame"'
+properties:
+  note.route:
+    displayName: Route
+  note.meter:
+    displayName: Reads meter
+  note.results:
+    displayName: Results
+  note.settings:
+    displayName: Settings (defaults)
+  note.used_at:
+    displayName: Story nodes
+views:
+  - type: table
+    name: Minigames
+    groupBy:
+      property: note.route
+      direction: ASC
+    order:
+      - file.name
+      - route
+      - meter
+      - results
+      - settings
+      - used_at
+      - lines
