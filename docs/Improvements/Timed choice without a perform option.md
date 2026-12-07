@@ -3,7 +3,7 @@ type: improvement
 area: Story
 priority: Low
 effort: Small
-status: Todo
+status: Done
 system: "[[Elysia route]]"
 tags: [project, improvement]
 ---
@@ -17,6 +17,9 @@ Elysia's node `last_4` is `timed: true` but has no `type: "perform"` choice. Whe
 
 ## Suggested fix
 Give `last_4` a `perform` choice, or remove `timed`. Add an `ElysiaMode.validate()` warning for timed nodes without a perform choice.
+
+## Fixed
+`ElysiaMode.timeout_choice` falls back to the `neutral` choice before the first one, so `last_4` picks "Show it just to Kay, quietly". `ElysiaMode.validate()` warns about timed nodes with neither a perform nor a neutral choice.
 
 ---
 Back to [[Home]] · [[System Map.canvas|System Map]]

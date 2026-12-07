@@ -23,9 +23,11 @@ tags: [project, system, tooling]
 | `test_typewriter_thai.gd` | Thai combining marks type and delete together |
 | `test_speaker_highlight.gd` | speaker dimming and bounce |
 | `test_voice.gd` / `test_voice_tags.gd` | voice paths and stripping `[tags]` |
-| `test_new_minigames.gd` | Overwater, The Version, Type and Delete results |
+| `test_new_minigames.gd` | results of every minigame: Overwater, The Version, Type and Delete, Get Up, Slime Maze, Ninety Unread |
+| `test_modes.gd` | mode locks and timeout picks, `real_text` flags, [[Save Game]] round-trip |
+| `test_place_audio.gd` | every story sfx/amb exists; place ambience and music start |
 
-Not covered by tests: [[Get Up]], [[Slime Maze]], [[Ninety Unread]], [[Save Game]], and the mode rules (locks, timers, endings).
+Not covered by tests: ending thresholds (secrets).
 
 Related: [[Minigames without tests]]
 

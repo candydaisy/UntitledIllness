@@ -3,7 +3,7 @@ type: improvement
 area: Code health
 priority: Low
 effort: Small
-status: Todo
+status: Done
 system: "[[Flow Graph]]"
 tags: [project, improvement]
 ---
@@ -17,6 +17,9 @@ System: [[Flow Graph]]
 
 ## Suggested fix
 Scan `real_text` (and `cut`) as well in both places.
+
+## Fixed
+`StoryPlayer._validate()` and `FlowGraph.flag_names()` scan `text` and `real_text`. (`cut` is a true/false switch, not text, so there's nothing to scan.)
 
 ---
 Back to [[Home]] · [[System Map.canvas|System Map]]

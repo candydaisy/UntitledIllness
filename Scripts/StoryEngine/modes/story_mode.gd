@@ -57,7 +57,7 @@ func timeout_choice(choices: Array) -> Dictionary:
 	for c in choices:
 		if not c.get("locked", false):
 			return c
-	return choices[0]
+	return choices[0] if not choices.is_empty() else {}
 
 
 ## What gets typed for this node: {"text": ...}, plus "unsaid" for a line

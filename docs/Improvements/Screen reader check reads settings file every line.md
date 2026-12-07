@@ -3,7 +3,7 @@ type: improvement
 area: Performance
 priority: Low
 effort: Small
-status: Todo
+status: Done
 system: "[[Accessibility]]"
 tags: [project, improvement]
 ---
@@ -17,6 +17,9 @@ System: [[Accessibility]]
 
 ## Suggested fix
 Cache the mode in a static var, load it once, and update the cache in `set_mode()`.
+
+## Fixed
+`Accessibility.get_mode()` reads the settings file once and caches it; `set_mode()` updates the cache.
 
 ---
 Back to [[Home]] · [[System Map.canvas|System Map]]

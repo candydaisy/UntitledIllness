@@ -54,7 +54,6 @@ const EMOTION_MULTIPLIERS := {
 	"nervous": 0.8,
 } #typing speed
 
-const NOTICE := "\\{([^{}|]+)\\|([A-Za-z0-9_]+)\\}" # {shown text|FlagName}
 const NOTICED_ALPHA := 0.55 # a detail fades a little once it's been noticed
 
 const TIMER_BAR_HEIGHT := 6.0
@@ -86,7 +85,7 @@ var _choice_time := 0.0 # length of the current timed choice, 0 = untimed
 var _choice_time_left := 0.0
 var _line_speed := 1.0 # this line's speed from the mode (quiet / rushing)
 var _hovered_notice := "" # a {detail|Flag} under the mouse
-var _notice_regex := RegEx.create_from_string(NOTICE)
+var _notice_regex := RegEx.create_from_string(Accessibility.NOTICE)
 var _current_line := {} # what mode.line_for returned for the current node
 var _screen_reader := false # Accessibility.screen_reader_on(), checked once per line
 
@@ -428,6 +427,14 @@ func _show_choices() -> void:
 		return
 	entry = graph.get_entry(current_node) # the language may have changed while waiting
 	current_choices = filter_choices(entry["choices"])
+	if current_choices.is_empty(): # every choice hidden by "requires"
+		if entry.get("next", "") == "":
+			push_error("Node %s: every choice is hidden by 'requires' and there's no 'next'" % current_node)
+			return
+		_push_history(current_node)
+		current_node = entry["next"]
+		process_node(current_node)
+		return
 
 	var seconds := mode.choice_time(entry) * (screen_reader_timer_mult if _screen_reader else 1.0)
 	if entry.has("call"):
@@ -749,7 +756,7 @@ func _validate() -> void:
 		for choice in entry.get("choices", []) + entry.get("results", {}).values():
 			if choice.has("set_flag"):
 				flags_set[choice["set_flag"]] = true
-		for m in _notice_regex.search_all(String(entry.get("text", ""))):
+		for m in _notice_regex.search_all(String(entry.get("text", "")) + String(entry.get("real_text", ""))):
 			flags_set[m.get_string(2)] = true
 
 	for id in graph.nodes:
@@ -768,6 +775,9 @@ func _validate() -> void:
 				push_warning("Node %s: choice requires '%s', but nothing sets that flag (no choice or {detail|%s})" % [id, choice["requires"], choice["requires"]])
 		if entry.has("minigame") and not ResourceLoader.exists(entry["minigame"]):
 			push_warning("Node %s: no minigame scene at %s" % [id, entry["minigame"]])
+		var choices : Array = entry.get("choices", [])
+		if not choices.is_empty() and choices.all(func(c): return c.has("requires")):
+			push_warning("Node %s: every choice has 'requires', so it can show no choices at all" % id)
 		if entry.has("call") and entry.get("choices", []).is_empty():
 			push_warning("Node %s: a call needs choices (e.g. Decline / Answer)" % id)
 		var condition : String = entry.get("secret", {}).get("condition", "")

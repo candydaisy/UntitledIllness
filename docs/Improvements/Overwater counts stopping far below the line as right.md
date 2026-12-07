@@ -3,7 +3,7 @@ type: improvement
 area: Bug
 priority: High
 effort: Small
-status: Todo
+status: Done
 system: "[[Overwater]]"
 tags: [project, improvement]
 ---
@@ -19,6 +19,9 @@ Trigger: tap Space once (soil 0.35 → ~0.36), wait 10 s. Result is `right`, alt
 
 ## Suggested fix
 Only return `"right"` when `absf(soil.value - _line) <= TOLERANCE`. Decide what "poured, but too little" means for the story (probably `left_it`, since the soil was already damp) and add a case to `Tests/test_new_minigames.gd`.
+
+## Fixed
+`_judge()` returns `right` only within `TOLERANCE` of the line. Pouring too little counts as `left_it`. Covered in `Tests/test_new_minigames.gd`.
 
 ---
 Back to [[Home]] · [[System Map.canvas|System Map]]

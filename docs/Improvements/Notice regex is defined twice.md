@@ -3,7 +3,7 @@ type: improvement
 area: Code health
 priority: Low
 effort: Small
-status: Todo
+status: Done
 system: "[[Story Player]]"
 tags: [project, improvement]
 ---
@@ -17,6 +17,9 @@ The `{shown text|FlagName}` pattern is defined as `StoryPlayer.NOTICE` and again
 
 ## Suggested fix
 Delete `StoryPlayer.NOTICE` and use `Accessibility.NOTICE` (as `FlowGraph` already does).
+
+## Fixed
+`StoryPlayer.NOTICE` is gone; the player uses `Accessibility.NOTICE`.
 
 ---
 Back to [[Home]] · [[System Map.canvas|System Map]]

@@ -19,6 +19,7 @@ enum Mode { AUTO, ON, OFF }
 
 static var _linux_checked := false
 static var _linux_reader := false
+static var _mode := -1 # cached "Screen reader" setting; -1 = not read yet
 
 
 ## True when the game should act for a screen reader: the "Screen reader"
@@ -50,15 +51,18 @@ static func _detected() -> bool:
 
 
 static func get_mode() -> Mode:
-	var cfg := ConfigFile.new()
-	cfg.load(SETTINGS_PATH)
-	return cfg.get_value("accessibility", "screen_reader", Mode.AUTO)
+	if _mode < 0:
+		var cfg := ConfigFile.new()
+		cfg.load(SETTINGS_PATH)
+		_mode = cfg.get_value("accessibility", "screen_reader", Mode.AUTO)
+	return _mode as Mode
 
 static func set_mode(mode: Mode) -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS_PATH)
 	cfg.set_value("accessibility", "screen_reader", mode)
 	cfg.save(SETTINGS_PATH)
+	_mode = mode
 
 ## Godot can't talk to screen readers at all (e.g. a Linux build without
 ## AccessKit). Everything here still works, but nothing gets read aloud.

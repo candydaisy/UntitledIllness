@@ -1,6 +1,6 @@
 extends SceneTree
-## The overwater, the_version and type_delete minigames end with the result
-## the story expects for each way of playing them.
+## Every minigame ends with the result the story expects for each way of
+## playing it.
 ## Run: godot --headless --path . -s res://Tests/test_new_minigames.gd
 
 var _result := ""
@@ -28,6 +28,54 @@ func _run() -> void:
 	for i in 1000:
 		g._process(0.01)
 	if not _expect("drowned"): return
+	g = _make("overwater", {"seconds": 1.0}, {"weight": 0}) # a splash, then the time runs out
+	g._poured = true
+	g._holding = true
+	g._process(0.04)
+	g.release()
+	for i in 200:
+		g._process(0.01)
+	if not _expect("left_it"): return
+
+	# Get Up: hold until up, run out the alarm while trying, or stay in bed.
+	g = _make("get_up", {"seconds": 20.0}, {"weight": 0})
+	g._holding = true
+	g._tried = true
+	for i in 2000:
+		if _result != "": break
+		g._process(0.01)
+	if not _expect("won"): return
+	g = _make("get_up", {"seconds": 1.0, "max_progress": 0.5}, {"weight": 0})
+	g._holding = true
+	g._tried = true
+	for i in 200:
+		g._process(0.01)
+	if not _expect("tried"): return
+	g = _make("get_up", {}, {"weight": 0})
+	g.skip.pressed.emit()
+	if not _expect("gave_up"): return
+
+	# Slime Maze: never look, or look once.
+	for look in [false, true]:
+		g = _make("slime_maze", {"flakes": 2}, {"mask": 0})
+		g._place(Vector2i(3, 1))
+		if look:
+			g._on_check()
+		g._place(Vector2i(13, 7))
+		for i in 2000:
+			if _result != "": break
+			g._process(0.01)
+		if not _expect("checked" if look else "absorbed"): return
+
+	# Ninety Unread: decline Mom's call, or let it ring.
+	for decline in [true, false]:
+		g = _make("ninety_unread", {"before_call": 0.5, "after_call": 0.5, "ring_time": 0.4}, {"busy": 0})
+		for i in 200:
+			if _result != "": break
+			g._process(0.01)
+			if decline and g.call_panel.visible:
+				g._on_decline()
+		if not _expect("declined" if decline else "let_ring"): return
 
 	# The Version: matched sliders are perfect, a tired face is real.
 	g = _make("the_version", {}, {"mask": 0})

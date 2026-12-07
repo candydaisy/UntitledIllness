@@ -49,8 +49,9 @@ static func write(slot: int, data: Dictionary, screenshot: Image) -> void:
 ## Switches to the saved story scene; StoryPlayer restores the rest.
 static func load_slot(tree: SceneTree, slot: int) -> void:
 	var data := read(slot)
-	if data.is_empty():
+	var scene : String = data.get("scene", "")
+	if scene == "" or not ResourceLoader.exists(scene):
 		push_error("Save slot %d is empty or broken" % slot)
 		return
 	pending = data
-	tree.change_scene_to_file(data["scene"])
+	tree.change_scene_to_file(scene)

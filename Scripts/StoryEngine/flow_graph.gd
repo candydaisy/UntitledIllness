@@ -186,7 +186,7 @@ func flag_names() -> Array:
 					found[choice[key]] = true
 		if entry.get("secret", {}).has("flag"):
 			found[entry["secret"]["flag"]] = true
-		for m in notice.search_all(String(entry.get("text", ""))):
+		for m in notice.search_all(String(entry.get("text", "")) + String(entry.get("real_text", ""))):
 			found[m.get_string(2)] = true
 	var names := found.keys()
 	names.sort()

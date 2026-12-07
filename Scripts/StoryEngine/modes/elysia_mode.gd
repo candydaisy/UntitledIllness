@@ -8,7 +8,7 @@ extends StoryMode
 ##     by the performed "text" while mask is high. When mask is low she just
 ##     says the real line.
 ##   - choice timer: choices marked "timed" give a few seconds, less as mask
-##     rises. Running out picks the "perform" choice.
+##     rises. Running out picks the "perform" choice (or "neutral" if none).
 ##   - honest choices lock when energy is too low or mask is too high.
 ##
 ## Choices use "mask_change" and "energy_change" instead of "weight_change".
@@ -77,7 +77,20 @@ func timeout_choice(choices: Array) -> Dictionary:
 	for c in choices:
 		if c.get("type", "") == "perform" and not c.get("locked", false):
 			return c
+	for c in choices: # freezing is never the brave answer
+		if c.get("type", "") == "neutral" and not c.get("locked", false):
+			return c
 	return super(choices)
+
+
+func validate(graph: FlowGraph) -> Array[String]:
+	var problems : Array[String] = []
+	for id in graph.nodes:
+		var entry : Dictionary = graph.nodes[id]
+		var types : Array = entry.get("choices", []).map(func(c): return c.get("type", ""))
+		if entry.get("timed", false) and not ("perform" in types or "neutral" in types):
+			problems.append("Node %s: timed, but no perform or neutral choice for running out" % id)
+	return problems
 
 
 func line_for(entry: Dictionary) -> Dictionary:

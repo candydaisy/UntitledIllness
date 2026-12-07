@@ -3,7 +3,7 @@ type: improvement
 area: Content
 priority: Low
 effort: Medium
-status: Todo
+status: Done
 system: "[[Story Audio]]"
 tags: [project, improvement]
 ---
@@ -17,6 +17,9 @@ System: [[Story Audio]]
 
 ## Suggested fix
 Add the loops to `Assets/audio/amb/`, uncomment them in `AMB`, and set `amb` on the scene-opening nodes.
+
+## Fixed
+Every place now has its own ambience and music, picked from the background (`StoryAudio.PLACE` and `PLACE_MUSIC`). See [[Story Audio]].
 
 ---
 Back to [[Home]] · [[System Map.canvas|System Map]]

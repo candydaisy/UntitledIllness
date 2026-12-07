@@ -3,8 +3,8 @@ extends Control
 ## at the line. The heavier his Weight, the more his hand shakes and the more
 ## keeps dripping after he lets go, so it's easy to overshoot. The soil is
 ## already damp: "Leave it" is what Ms. Noi told him to do.
-## Results: "left_it" (never poured), "right" (stopped near the line),
-## "drowned" (went past it).
+## Results: "left_it" (never poured, or stopped well short of the line),
+## "right" (stopped near the line), "drowned" (went past it).
 
 signal finished(result: String)
 
@@ -100,9 +100,11 @@ func _process(delta: float) -> void:
 
 
 func _judge() -> String:
-	if not _poured:
-		return "left_it"
-	return "drowned" if soil.value > _line + TOLERANCE else "right"
+	if soil.value > _line + TOLERANCE:
+		return "drowned"
+	if _poured and absf(soil.value - _line) <= TOLERANCE:
+		return "right"
+	return "left_it" # a splash on soil that was already damp
 
 
 func _finish(result: String) -> void:

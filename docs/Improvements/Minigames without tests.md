@@ -3,7 +3,7 @@ type: improvement
 area: Code health
 priority: Medium
 effort: Medium
-status: Todo
+status: Done
 system: "[[Tests]]"
 tags: [project, improvement]
 ---
@@ -17,6 +17,9 @@ System: [[Tests]]
 
 ## Suggested fix
 Add headless tests in the same style: drive each minigame with fake input and assert its result; build a tiny graph per mode and assert locks, timeout picks and ending secrets.
+
+## Fixed
+`Tests/test_new_minigames.gd` now also covers Get Up, Slime Maze, Ninety Unread and the short-pour Overwater case. New `Tests/test_modes.gd` covers locks, timeout picks, `real_text` flags and a save round-trip.
 
 ---
 Back to [[Home]] · [[System Map.canvas|System Map]]
