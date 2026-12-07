@@ -269,6 +269,8 @@ func process_node(node_name: String) -> void:
 
 	is_transitioning = true
 	pending_secret = graph.secret_target(entry, mode.get_meters(), flags)
+	if entry.has("background"):
+		audio.apply_place(entry["background"]) # before apply_amb so a node's own "amb" wins
 	audio.apply_amb(entry)
 	await stage.apply(entry)
 	if serial != _node_serial:
@@ -397,8 +399,11 @@ func _restore_save(data: Dictionary) -> void:
 	mode.apply_effects(true)
 	var lines : Array = data.get("log", [])
 	dialog_log.set_lines(lines.slice(0, -1)) # process_node adds the current line back
-	if data.get("amb", "") != "":
-		audio.apply_amb({"amb": data["amb"]})
+	var bgs : Array = data.get("stage", {}).get("backgrounds", [])
+	if not bgs.is_empty():
+		audio.apply_place(bgs[-1])
+	if data.has("amb"): # "" means the music was stopped on purpose
+		audio.apply_amb({"amb": data["amb"] if data["amb"] != "" else "stop"})
 
 	current_node = data.get("node", start_node)
 	if not graph.has_entry(current_node): # story was edited since this save

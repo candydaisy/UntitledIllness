@@ -1,12 +1,15 @@
 class_name StoryAudio
 extends RefCounted
-## Sound effects and ambience shared by every character's story.
+## Sound effects, music and ambience shared by every character's story.
 ## Add new sounds to SFX / AMB and use their names in a flow graph.
+## Changing "background" also picks the place's ambience (PLACE) and its
+## music (PLACE_MUSIC); a node's own "amb" key overrides that music.
 ## Voice lines are files, found by path: see voice_path().
 
 const SFX_VOLUME_DB := -10.0
 const VOICE_VOLUME_DB := 0.0
 const AMB_VOLUME_DB := -18.0
+const PLACE_VOLUME_DB := -8.0
 const SILENT_DB     := -80.0
 const FADE_TIME     := 0.6
 
@@ -24,15 +27,91 @@ const SFX := {
 	"Scrolls": preload("res://Assets/audio/sfx/scroll.ogg"),
 	"Bodyfallonbed": preload("res://Assets/audio/sfx/jumpingonbed.ogg"),
 	"Inhale": preload("res://Assets/audio/sfx/inhale.ogg"),
+	"Doorknock": preload("res://Assets/audio/sfx/doorknock.ogg"),
+	"Dooropen": preload("res://Assets/audio/sfx/dooropen.ogg"),
+	"Doorclose": preload("res://Assets/audio/sfx/doorclose.ogg"),
+	"Schoolbell": preload("res://Assets/audio/sfx/schoolbell.ogg"),
+	"Phonering": preload("res://Assets/audio/sfx/phonering.ogg"),
+	"Chairsqueak": preload("res://Assets/audio/sfx/chairsqueak.ogg"),
+	"Chairdrag": preload("res://Assets/audio/sfx/chairdrag.ogg"),
+	"Bagdrop": preload("res://Assets/audio/sfx/bagdrop.ogg"),
+	"Busarrive": preload("res://Assets/audio/sfx/busarrive.ogg"),
+	"Fridgeopen": preload("res://Assets/audio/sfx/fridgeopen.ogg"),
+	"Eggsizzle": preload("res://Assets/audio/sfx/eggsizzle.ogg"),
+	"Platedown": preload("res://Assets/audio/sfx/platedown.ogg"),
+	"Cupdown": preload("res://Assets/audio/sfx/cupdown.ogg"),
+	"Windgust": preload("res://Assets/audio/sfx/windgust.ogg"),
 }
 
+## Music loops. 103 bpm = calm, 117 = everyday, 136 = upbeat, 4 = the minor one.
 const AMB := {
 	"Bedroom": preload("res://Assets/audio/amb/1.wav"),
-	#"SchoolChatter": preload(""),
-	#"Class": preload(""),
-	#"Cafeteria": preload(""),
-	#"Road": preload(""),
-	#"school":  preload("")
+	"Music2": preload("res://Assets/audio/amb/2.wav"),
+	"Music3": preload("res://Assets/audio/amb/3.wav"),
+	"Music4": preload("res://Assets/audio/amb/4.wav"),
+	"Music5": preload("res://Assets/audio/amb/5.wav"),
+	"Music6": preload("res://Assets/audio/amb/6.wav"),
+	"Music8": preload("res://Assets/audio/amb/8.wav"),
+	"Music9": preload("res://Assets/audio/amb/9.wav"),
+	"Music10": preload("res://Assets/audio/amb/10.wav"),
+	"Music11": preload("res://Assets/audio/amb/11.wav"),
+	"Music12": preload("res://Assets/audio/amb/12.wav"),
+	"Music14": preload("res://Assets/audio/amb/14.wav"),
+	"Music15": preload("res://Assets/audio/amb/15.wav"),
+}
+
+## Music started when the background changes to a place. Places not listed
+## (bedrooms, bathrooms, BlackScreen) start silent; their nodes tag "amb" themselves.
+const PLACE_MUSIC := {
+	"Gate": "Music3", "School hallway": "Music3",
+	"Class": "Music9", "Library": "Music9", "Council room": "Music9",
+	"Guidance room": "Music4",
+	"Cafeteria": "Music10",
+	"Garden": "Music14", "Art room": "Music14",
+	"Sports field": "Music15",
+	"Kay's frontyard": "Music11",
+	"Museum": "Music5", "Bus": "Music5", "Canal park": "Music5",
+	"Road": "Music12", "Pun's room": "Music12",
+	"Noodlesstore": "Music12", "Krapaostore": "Music12", "Kaopadstore": "Music12",
+	"Kay's kitchen": "Music6", "Elysia's kitchen": "Music6",
+	"Ulyn's kitchen": "Music6", "Tan's kitchen": "Music6",
+	"Kay's kitchen night": "Music8", "Ulyn's kitchen night": "Music8",
+	"Street night": "Music2", "Bus stop": "Music2", "7-Eleven night": "Music2",
+	"Elysia's room night": "Music2", "Tan's couch night": "Music2", "Tan's balcony": "Music2",
+}
+
+## Background sound of a place, looped under the music (made with ElevenLabs).
+const PLACE := {
+	"Gate": preload("res://Assets/audio/amb/place/schoolchatter.ogg"),
+	"School hallway": preload("res://Assets/audio/amb/place/schoolchatter.ogg"),
+	"Class": preload("res://Assets/audio/amb/place/classquiet.ogg"),
+	"Council room": preload("res://Assets/audio/amb/place/classquiet.ogg"),
+	"Guidance room": preload("res://Assets/audio/amb/place/classquiet.ogg"),
+	"Art room": preload("res://Assets/audio/amb/place/classquiet.ogg"),
+	"Cafeteria": preload("res://Assets/audio/amb/place/cafeteria.ogg"),
+	"Library": preload("res://Assets/audio/amb/place/library.ogg"),
+	"Garden": preload("res://Assets/audio/amb/place/garden.ogg"),
+	"Kay's frontyard": preload("res://Assets/audio/amb/place/garden.ogg"),
+	"Canal park": preload("res://Assets/audio/amb/place/garden.ogg"),
+	"Sports field": preload("res://Assets/audio/amb/place/sportsfield.ogg"),
+	"Museum": preload("res://Assets/audio/amb/place/museum.ogg"),
+	"Kay's kitchen": preload("res://Assets/audio/amb/place/kitchen.ogg"),
+	"Kay's kitchen night": preload("res://Assets/audio/amb/place/kitchen.ogg"),
+	"Elysia's kitchen": preload("res://Assets/audio/amb/place/kitchen.ogg"),
+	"Ulyn's kitchen": preload("res://Assets/audio/amb/place/kitchen.ogg"),
+	"Ulyn's kitchen night": preload("res://Assets/audio/amb/place/kitchen.ogg"),
+	"Tan's kitchen": preload("res://Assets/audio/amb/place/kitchen.ogg"),
+	"Elysia's room night": preload("res://Assets/audio/amb/place/housenight.ogg"),
+	"Tan's couch night": preload("res://Assets/audio/amb/place/housenight.ogg"),
+	"Tan's balcony": preload("res://Assets/audio/amb/place/housenight.ogg"),
+	"Road": preload("res://Assets/audio/amb/place/roadday.ogg"),
+	"Street night": preload("res://Assets/audio/amb/place/streetnight.ogg"),
+	"Bus stop": preload("res://Assets/audio/amb/place/streetnight.ogg"),
+	"7-Eleven night": preload("res://Assets/audio/amb/place/convstore.ogg"),
+	"Noodlesstore": preload("res://Assets/audio/amb/place/streetfood.ogg"),
+	"Krapaostore": preload("res://Assets/audio/amb/place/streetfood.ogg"),
+	"Kaopadstore": preload("res://Assets/audio/amb/place/streetfood.ogg"),
+	"Bus": preload("res://Assets/audio/amb/place/bus.ogg"),
 }
 
 ## Voice lines (made with the TTFUI voice tool):
@@ -44,6 +123,7 @@ var host : Node # creates the tweens
 var sfx_player : AudioStreamPlayer
 var amb_player : AudioStreamPlayer
 var voice_player : AudioStreamPlayer
+var place_player : AudioStreamPlayer
 
 var _fades := {} # AudioStreamPlayer -> Tween
 
@@ -53,6 +133,9 @@ func _init(host_node: Node, sfx: AudioStreamPlayer, amb: AudioStreamPlayer, voic
 	sfx_player = sfx
 	amb_player = amb
 	voice_player = voice
+	place_player = AudioStreamPlayer.new()
+	place_player.bus = &"Ambience"
+	host_node.add_child(place_player)
 
 
 func has_sfx(sfx_name: String) -> bool:
@@ -112,15 +195,19 @@ func apply_amb(entry: Dictionary) -> void:
 	if not AMB.has(amb_name):
 		push_warning("Unknown amb: " + amb_name)
 		return
-	var stream : AudioStream = AMB[amb_name]
-	if amb_player.stream == stream and amb_player.playing:
-		return
+	_crossfade(amb_player, AMB[amb_name], AMB_VOLUME_DB)
 
-	var t := _new_fade(amb_player)
-	if amb_player.playing:
-		t.tween_property(amb_player, "volume_db", SILENT_DB, FADE_TIME)
-	t.tween_callback(_start_amb.bind(stream))
-	t.tween_property(amb_player, "volume_db", AMB_VOLUME_DB, FADE_TIME)
+
+## Call when the background changes: crossfades to the place's ambience and
+## music, or fades them out for places that have none.
+func apply_place(bg_name: String) -> void:
+	if PLACE.has(bg_name):
+		var stream : AudioStream = PLACE[bg_name]
+		stream.set("loop", true) # the .ogg imports don't loop by default
+		_crossfade(place_player, stream, PLACE_VOLUME_DB)
+	else:
+		_fade_out_and_stop(place_player)
+	apply_amb({"amb": PLACE_MUSIC.get(bg_name, "stop")})
 
 
 ## Name of the looping sound that's playing, or "" (for saving).
@@ -131,10 +218,19 @@ func current_amb() -> String:
 	return amb_name if amb_name != null else ""
 
 
-func _start_amb(stream: AudioStream) -> void:
-	amb_player.stream    = stream
-	amb_player.volume_db = SILENT_DB
-	amb_player.play()
+func _crossfade(player: AudioStreamPlayer, stream: AudioStream, volume_db: float) -> void:
+	if player.stream == stream and player.playing:
+		return
+	var t := _new_fade(player)
+	if player.playing:
+		t.tween_property(player, "volume_db", SILENT_DB, FADE_TIME)
+	t.tween_callback(_start_loop.bind(player, stream))
+	t.tween_property(player, "volume_db", volume_db, FADE_TIME)
+
+func _start_loop(player: AudioStreamPlayer, stream: AudioStream) -> void:
+	player.stream    = stream
+	player.volume_db = SILENT_DB
+	player.play()
 
 func _fade_out_and_stop(player: AudioStreamPlayer) -> void:
 	if not player.playing:

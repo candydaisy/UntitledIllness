@@ -93,7 +93,8 @@
 	"bfast_2": {
 		"speaker": "",
 		"text": "*There's a sticky note on the fridge: \"Eat something real today! - Mom\"*",
-		"next": "bfast_3"
+		"next": "bfast_3",
+		"sfx": "Fridgeopen"
 	},
 
 	"bfast_3": {
@@ -356,7 +357,8 @@
 	"pres_11": {
 		"speaker": "",
 		"text": "*Silence. Somebody's chair squeaks. The teacher's pen stops moving.*",
-		"next": "pres_12"
+		"next": "pres_12",
+		"sfx": "Chairsqueak"
 	},
 
 	"pres_12": {
@@ -467,7 +469,8 @@
 	"after_1": {
 		"speaker": "",
 		"text": "*Back at their seats, Ulyn drops into the chair next to him.*",
-		"next": "after_2"
+		"next": "after_2",
+		"sfx": "Chairsqueak"
 	},
 
 	"after_2": {
@@ -662,7 +665,8 @@
 	"lunch_stay_2": {
 		"speaker": "",
 		"text": "*Ulyn blinks. Then he grins and drops his bag onto the seat.*",
-		"next": "lunch_stay_3"
+		"next": "lunch_stay_3",
+		"sfx": "Bagdrop"
 	},
 
 	"lunch_stay_3": {
@@ -2166,7 +2170,8 @@
 	"proj_5": {
 		"speaker": "",
 		"text": "*Before Kay can turn around, Bank is already dragging his chair across the floor. Fern is right behind him.*",
-		"next": "proj_6"
+		"next": "proj_6",
+		"sfx": "Chairdrag"
 	},
 
 	"proj_6": {
@@ -2363,7 +2368,8 @@
 		"speaker": "",
 		"text": "*Ulyn buys two plates of pad kra pao, crispy pork, a fried egg on each, and slides one across the table without a word.*",
 		"show_characters": ["Ulyn"],
-		"next": "tlunch_open_2"
+		"next": "tlunch_open_2",
+		"sfx": "Platedown"
 	},
 
 	"tlunch_open_2": {
@@ -2768,7 +2774,8 @@
 	"shop_walk_2": {
 		"speaker": "",
 		"text": "*At the stop she looks at him a second too long, like she's about to ask something. She doesn't. The bus comes.*",
-		"next": "shop_walk_3"
+		"next": "shop_walk_3",
+		"sfx": "Busarrive"
 	},
 
 	"shop_walk_3": {
@@ -3369,7 +3376,8 @@
 	"vcall_eggs_1": {
 		"speaker": "",
 		"text": "*He makes two fried eggs with the phone balanced on the kettle. She supervises. She says the second one is \"structurally a tragedy,\" and he eats it anyway.*",
-		"next": "vcall_eggs_2"
+		"next": "vcall_eggs_2",
+		"sfx": "Eggsizzle"
 	},
 
 	"vcall_eggs_2": {
@@ -4750,7 +4758,8 @@
 	"absent_mom_4": {
 		"speaker": "",
 		"text": "*The front door closes.*",
-		"next": "absent_mom_5"
+		"next": "absent_mom_5",
+		"sfx": "Doorclose"
 	},
 
 	"absent_mom_5": {
@@ -4962,7 +4971,8 @@
 	"knock_2": {
 		"speaker": "",
 		"text": "*4:10. Someone knocks on the front door.*",
-		"next": "step_1"
+		"next": "step_1",
+		"sfx": "Doorknock"
 	},
 
 	"step_1": {
@@ -5974,7 +5984,8 @@
 		"choices": [
 			{"text": "Give her your hoodie", "type": "helpful", "weight_change": -5, "next": "rice_hood_1", "set_flag": "Hoodie"},
 			{"text": "Tease her: \"Should've brought a jacket, ma'am.\"", "type": "neutral", "weight_change": 0, "next": "rice_tease_1"}
-		]
+		],
+		"sfx": "Windgust"
 	},
 
 	"rice_hood_1": {
@@ -6175,7 +6186,8 @@
 	"home2_1": {
 		"speaker": "",
 		"text": "*After the last bell, Kay waits at the gate, right in the middle of it, where anyone can see. Elysia comes out with her friends. She sees him and stops.*",
-		"next": "home2_2"
+		"next": "home2_2",
+		"sfx": "Schoolbell"
 	},
 
 	"home2_2": {
@@ -7046,7 +7058,8 @@
 	"pres2_7": {
 		"speaker": "",
 		"text": "*Silence. Somebody's chair squeaks. The teacher's pen stops moving.*",
-		"next": "pres2_8"
+		"next": "pres2_8",
+		"sfx": "Chairsqueak"
 	},
 
 	"pres2_8": {
@@ -7535,7 +7548,8 @@
 		"text": "*The fridge is full. Eggs, milk, green things in a bag.*",
 		"next": "endA_fridge_2",
 		"background": "Kay's kitchen",
-		"show_characters": ["Kay"]
+		"show_characters": ["Kay"],
+		"sfx": "Fridgeopen"
 	},
 
 	"endA_fridge_2": {
@@ -7728,7 +7742,8 @@
 		"text": "*After the last bell, Kay goes to the garden one more time before the break. He pushes his finger into the soil.*",
 		"next": "endA_garden_2",
 		"background": "Garden",
-		"hide_characters": ["MsNoi", "Ulyn"]
+		"hide_characters": ["MsNoi", "Ulyn"],
+		"sfx": "Schoolbell"
 	},
 
 	"endA_garden_2": {

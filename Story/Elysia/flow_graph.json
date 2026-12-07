@@ -266,7 +266,8 @@
 	"line_4": {
 		"speaker": "",
 		"text": "*He turns around so fast he nearly drops his tray.*",
-		"next": "line_5"
+		"next": "line_5",
+		"sfx": "Bagdrop"
 	},
 
 	"line_5": {
@@ -1139,7 +1140,8 @@
 	"shop_ask_5": {
 		"speaker": "",
 		"text": "*The bus comes before she can ask.*",
-		"next": "shop_bus_1"
+		"next": "shop_bus_1",
+		"sfx": "Busarrive"
 	},
 
 	"shop_quiet_1": {
@@ -1151,7 +1153,8 @@
 	"shop_quiet_2": {
 		"speaker": "",
 		"text": "*At the stop she looks at him a second too long. The question is right there. Why here, and not Monday? She doesn't ask. The bus comes.*",
-		"next": "shop_bus_1"
+		"next": "shop_bus_1",
+		"sfx": "Busarrive"
 	},
 
 	"shop_bus_1": {
@@ -1670,7 +1673,8 @@
 	"vcall_12": {
 		"speaker": "",
 		"text": "*He makes two fried eggs with the phone balanced on the kettle. She supervises. The second one is structurally a tragedy, and she tells him so. He eats it anyway.*",
-		"next": "vcall_13"
+		"next": "vcall_13",
+		"sfx": "Eggsizzle"
 	},
 
 	"vcall_13": {
@@ -2674,7 +2678,8 @@
 	"study_15": {
 		"speaker": "",
 		"text": "*He jerks awake so fast the chair squeaks.*",
-		"next": "study_16"
+		"next": "study_16",
+		"sfx": "Chairsqueak"
 	},
 
 	"study_16": {
@@ -3625,7 +3630,8 @@
 		"choices": [
 			{"text": "\"I'm not cold.\" Put it on anyway.", "type": "honest", "mask_change": -5, "energy_change": 5, "next": "rice_hood_1", "set_flag": "StoleHoodie"},
 			{"text": "\"I'm fine! Really!\"", "type": "perform", "mask_change": 5, "energy_change": -5, "next": "rice_fine_1"}
-		]
+		],
+		"sfx": "Windgust"
 	},
 
 	"rice_hood_1": {
@@ -4015,7 +4021,8 @@
 		"next": "home2_2",
 		"background": "Gate",
 		"show_characters": ["Kay"],
-		"expression": {"Elysia": "neutral"}
+		"expression": {"Elysia": "neutral"},
+		"sfx": "Schoolbell"
 	},
 
 	"home2_2": {
@@ -5052,7 +5059,8 @@
 	"dinner_true_2": {
 		"speaker": "",
 		"text": "*Mom puts the bowl down.*",
-		"next": "dinner_true_3"
+		"next": "dinner_true_3",
+		"sfx": "Platedown"
 	},
 
 	"dinner_true_3": {
@@ -5333,7 +5341,8 @@
 		"next": "ending_2",
 		"background": "BlackScreen",
 		"hide_characters": ["Elysia", "Mint"],
-		"secret": {"condition": "mask_above", "value": 69, "next": "endC_1"}
+		"secret": {"condition": "mask_above", "value": 69, "next": "endC_1"},
+		"sfx": "Schoolbell"
 	},
 
 	"ending_2": {
