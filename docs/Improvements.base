@@ -1,8 +1,8 @@
 filters:
   and:
-    - 'type == "improvement"'
+    - type == "improvement"
 formulas:
-  prio_rank: 'if(priority == "High", 1, if(priority == "Medium", 2, 3))'
+  prio_rank: if(priority == "High", 1, if(priority == "Medium", 2, 3))
 properties:
   note.priority:
     displayName: Priority
@@ -16,7 +16,7 @@ views:
   - type: kanban
     name: Board
     groupBy:
-      property: note.status
+      property: status
       direction: ASC
     groupOrder:
       - Todo
@@ -28,9 +28,6 @@ views:
       - area
   - type: table
     name: By priority
-    sort:
-      - property: formula.prio_rank
-        direction: ASC
     order:
       - file.name
       - priority
@@ -38,3 +35,6 @@ views:
       - effort
       - status
       - system
+    sort:
+      - property: formula.prio_rank
+        direction: ASC

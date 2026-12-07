@@ -1,8 +1,8 @@
 filters:
   and:
-    - 'type == "route"'
+    - type == "route"
 formulas:
-  choice_share: 'if(nodes > 0, (choice_nodes / nodes * 100).round(1), "")'
+  choice_share: if(nodes > 0, (choice_nodes / nodes * 100).round(1), "")
 properties:
   note.meters:
     displayName: Meters

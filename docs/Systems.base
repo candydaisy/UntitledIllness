@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'type == "system"'
+    - type == "system"
 properties:
   note.side:
     displayName: Side
@@ -12,7 +12,7 @@ views:
   - type: table
     name: All systems
     groupBy:
-      property: note.side
+      property: side
       direction: ASC
     order:
       - file.name
@@ -20,7 +20,7 @@ views:
       - lines
       - source_path
     sort:
-      - property: note.lines
+      - property: lines
         direction: DESC
     summaries:
       lines: Sum

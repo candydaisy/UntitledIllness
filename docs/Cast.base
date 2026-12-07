@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'type == "character"'
+    - type == "character"
 properties:
   note.playable:
     displayName: Playable
@@ -14,5 +14,5 @@ views:
       - playable
       - links
     sort:
-      - property: note.links
+      - property: links
         direction: DESC
